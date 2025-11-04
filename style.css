@@ -1,0 +1,61 @@
+/* Thiết lập cơ bản cho trang */
+body {
+    /* 1. Đặt màu nền dự phòng (hiển thị khi ảnh đang tải) */
+    background-color: #0c0021; 
+    
+    /* 2. Dán đường dẫn (URL) ảnh của bạn vào đây */
+    /* Tôi dùng tạm ảnh bầu trời đêm */
+    background-image: url('https://scontent.fvca1-1.fna.fbcdn.net/v/t39.30808-6/470761806_1258981978705938_1697279106673085312_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=86c6b0&_nc_eui2=AeE59Pi3MDaxqmu9SjEzCMdB3fJqyuPexa3d8mrK497FraRa7HdpDr_QEyax0FlqEndXVzZ8EcJTMaQNyYbuubPD&_nc_ohc=KIHp_puOmhsQ7kNvwGkbFE_&_nc_oc=AdlyY7SLALfmVEmTPlmi9nnwuYNrj1wWFzWA5Pej4ezPJHfI3uf75ER31sVOUWr6WQiH-YoVhUB11Dr8Dz-OHtz9&_nc_zt=23&_nc_ht=scontent.fvca1-1.fna&_nc_gid=Is4p-2u0Xg5WFTxRZK4_1w&oh=00_Afg1UJRLjPUIgmAeiVGPyU8l1CxRAD7T8rL1GtjPFMMFEQ&oe=690F8C1A');
+    
+    /* 3. Đảm bảo ảnh che phủ toàn bộ màn hình */
+    background-size: cover;
+    
+    /* 4. Ngăn ảnh lặp lại (nếu ảnh nhỏ) */
+    background-repeat: no-repeat;
+    
+    /* 5. Căn giữa ảnh */
+    background-position: center center;
+    
+    /* Các thuộc tính cũ giữ nguyên */
+    color: white;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; 
+    margin: 0;
+    height: 100vh;
+}
+
+/* Định dạng lời chúc chính giữa màn hình */
+.main-wish {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    font-size: 2.5rem; 
+    color: #ffd700; 
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ff69b4;
+    z-index: 10;
+    position: relative;
+}
+
+/* Đây là lớp CSS cho mỗi chữ/ảnh rơi */
+.falling-text {
+    position: absolute;
+    top: -50px; 
+    user-select: none; 
+    animation-name: fall;
+    animation-timing-function: linear; 
+    animation-iteration-count: infinite; 
+}
+
+/* Định nghĩa chuyển động rơi (keyframes) */
+@keyframes fall {
+    from {
+        transform: translateY(-10vh);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(110vh); 
+        opacity: 0;
+    }
+}
